@@ -1,14 +1,14 @@
 # Stable Diffusion Image Generator
 
-A local text-to-image web application built with **Gradio** and **Hugging Face Diffusers** (`runwayml/stable-diffusion-v1-5`). It automatically selects Apple Silicon GPU acceleration (`MPS`) when available, falls back to `CUDA` or `CPU`, and provides interactive generation controls in your browser.
+A local text-to-image web application built with **Gradio** and **Hugging Face Diffusers** (`SimianLuo/LCM_Dreamshaper_v7`). It automatically selects Apple Silicon GPU acceleration (`MPS`) when available, falls back to `CUDA` or `CPU`, and provides interactive generation controls in your browser.
 
 ## Features
 
-- **Gradio Web UI** with prompt and optional negative prompt inputs, starter prompt examples, and live denoising progress updates.
-- **Hardware Auto-Detection**: Uses `mps` (`float16`) on Apple Silicon Macs, `cuda` (`float16`) on NVIDIA GPUs, or `cpu` (`float32`), with attention slicing enabled to reduce peak memory usage.
+- **Gradio Web UI** with a prompt input, starter prompt examples, and live denoising progress updates.
+- **Hardware Auto-Detection**: Uses `mps` (`float16`) on Apple Silicon Macs, `cuda` (`float16`) on NVIDIA GPUs, or `cpu` (`float32`), using the TAESD tiny decoder for faster output.
 - **Lazy Model Loading**: Starts the web server immediately and loads/caches the Stable Diffusion pipeline on the first generation request.
 - **Configurable Generation Settings**:
-  - Inference Steps (`1`–`50`, default `25`)
+  - Inference Steps (`1`–`12`, default `4`)
   - Guidance Scale / CFG (`1.0`–`15.0`, default `7.5`)
   - Image Width & Height (`256`–`768`, step `64`, default `512x512`)
   - Seed (`-1` for random, or any fixed non-negative integer for reproducible outputs)
@@ -36,7 +36,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-> **Note:** On the first image generation, `diffusers` will download the `runwayml/stable-diffusion-v1-5` weights from Hugging Face (several gigabytes) and cache them locally.
+> **Note:** On the first image generation, `diffusers` will download the `SimianLuo/LCM_Dreamshaper_v7` weights from Hugging Face (several gigabytes) and cache them locally.
 
 ## Usage
 
@@ -52,7 +52,7 @@ Or, with an activated virtual environment:
 python main.py
 ```
 
-Open the local URL printed in the terminal (typically `http://127.0.0.1:7860/`), enter a prompt, optionally adjust settings under **Generation Settings**, and click **Generate Image**.
+Open the local URL printed in the terminal (typically `http://127.0.0.1:7860/`), enter a prompt, optionally adjust settings under **Image settings**, and click **Create image**.
 
 ## Project Structure
 
